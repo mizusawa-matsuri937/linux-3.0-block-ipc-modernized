@@ -1,0 +1,135 @@
+name: Linux 3.0 LOOK real QEMU evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - evidence/qemu-look-runtime-28c1ea1
+    paths:
+      - ".github/workflows/qemu-look-runtime.yml"
+      - "ci/**"
+
+permissions:
+  contents: read
+
+env:
+  BASE_COMMIT: 28c1ea12b2607f1f872bc8c599a3dfb8fbda0061
+  LINUX_30_SHA256: ef5e8c2dedb20a6eab01bb379e9982cd7d47cf95bd87c9ee3e872272e85c24b6
+
+jobs:
+  source-and-local-tests:
+    name: Immutable source plus 3 C tests and 7 contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prove block and IPC match the fixed base commit
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p source-test-evidence
+          git diff --exit-code "$BASE_COMMIT" -- block ipc
+          git ls-tree -r "$BASE_COMMIT" block ipc > source-test-evidence/base-block-ipc-ls-tree.txt
+          git ls-tree -r HEAD block ipc > source-test-evidence/head-block-ipc-ls-tree.txt
+          cmp source-test-evidence/base-block-ipc-ls-tree.txt source-test-evidence/head-block-ipc-ls-tree.txt
+          sha256sum source-test-evidence/*-block-ipc-ls-tree.txt | tee source-test-evidence/block-ipc-tree-sha256.txt
+          echo "SOURCE_IMMUTABILITY_PASS base=$BASE_COMMIT head=$GITHUB_SHA" | tee source-test-evidence/source-immutability.txt
+
+      - name: Run 3 portable C tests and 7 source-contract groups
+        shell: bash
+        run: |
+          set -euxo pipefail
+          {
+            gcc --version | head -n 1
+            cmake --version | head -n 1
+            bash windows_verify/verify-local.sh
+          } 2>&1 | tee source-test-evidence/local-tests.log
+
+      - name: Upload source and local-test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-and-local-tests
+          path: source-test-evidence/
+          if-no-files-found: error
+
+  linux30-qemu:
+    name: GCC 4.8.5 Linux 3.0 boot and LOOK runtime on PIIX IDE
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prove block and IPC match the fixed base commit
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git diff --exit-code "$BASE_COMMIT" -- block ipc
+          test "$(git rev-parse "$BASE_COMMIT")" = "$BASE_COMMIT"
+
+      - name: Install QEMU and static BusyBox
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends busybox-static cpio qemu-system-x86
+
+      - name: Download and authenticate official Linux 3.0
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 5 \
+            https://cdn.kernel.org/pub/linux/kernel/v3.0/linux-3.0.tar.xz \
+            --output linux-3.0.tar.xz
+          echo "$LINUX_30_SHA256  linux-3.0.tar.xz" | sha256sum -c - | tee linux-3.0-source-sha256.log
+          tar -xf linux-3.0.tar.xz
+
+      - name: Overlay the base-identical course sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cp -a block/. linux-3.0/block/
+          cp -a ipc/. linux-3.0/ipc/
+          cp include/linux/l30_checked_math.h linux-3.0/include/linux/l30_checked_math.h
+
+      - name: Build static BusyBox initramfs
+        shell: bash
+        run: bash ci/prepare-qemu-initramfs.sh initramfs.cpio.gz
+
+      - name: Build x86_64 defconfig vmlinux and bzImage with GCC 4.8.5
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p qemu-evidence
+          docker pull gcc:4.8.5
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            gcc:4.8.5 \
+            bash /work/ci/build-linux30-qemu-gcc48.sh
+
+      - name: Boot Linux 3.0 and validate LOOK on QEMU PIIX IDE /dev/sda
+        shell: bash
+        run: bash ci/run-qemu-look-runtime.sh qemu-evidence
+
+      - name: Assemble checksums
+        if: always()
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cp linux-3.0-source-sha256.log qemu-evidence/ 2>/dev/null || true
+          cp initramfs.cpio.gz qemu-evidence/ 2>/dev/null || true
+          sha256sum qemu-evidence/* > qemu-evidence/SHA256SUMS.txt
+          cat qemu-evidence/SHA256SUMS.txt
+
+      - name: Upload real QEMU evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-3.0-look-qemu-runtime
+          path: qemu-evidence/
+          if-no-files-found: error
+
