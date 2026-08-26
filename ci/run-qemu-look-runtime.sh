@@ -32,7 +32,9 @@ timeout 180 qemu-system-x86_64 \
 qemu_status="${PIPESTATUS[0]}"
 set -e
 
-echo "QEMU_EXIT_STATUS=$qemu_status"
+printf 'QEMU_EXIT_STATUS=%s\n' "$qemu_status" | tee "$evidence_dir/qemu-exit-status.txt"
+test "$qemu_status" -ne 124
+test "$qemu_status" -eq 0
 grep -Fq 'Linux version 3.0.0' "$serial_log"
 grep -Eiq 'ata_piix|PIIX' "$serial_log"
 grep -Fq 'BLOCK_DEVICE=/dev/sda' "$serial_log"
@@ -54,4 +56,3 @@ test -n "$write_sha"
 test "$write_sha" = "$read_sha"
 
 echo 'HOST_VALIDATION=all required QEMU assertions passed'
-

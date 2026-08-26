@@ -22,6 +22,7 @@ cat >"$rootfs/init" <<'GUEST_INIT'
 
 fail()
 {
+	echo "LOOK_QEMU_FAIL: $1"
 	echo "EVIDENCE_ERROR: $1"
 	/bin/busybox sync
 	/bin/busybox poweroff -f
