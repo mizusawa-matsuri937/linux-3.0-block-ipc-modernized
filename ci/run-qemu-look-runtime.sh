@@ -4,6 +4,7 @@ set -euo pipefail
 evidence_dir="${1:-qemu-evidence}"
 kernel="$evidence_dir/bzImage"
 disk="$evidence_dir/piix-ide-disk.raw"
+raw_serial_log="$evidence_dir/qemu-serial.raw.log"
 serial_log="$evidence_dir/qemu-serial.log"
 command_log="$evidence_dir/qemu-command.txt"
 
@@ -28,13 +29,14 @@ timeout 180 qemu-system-x86_64 \
 	-kernel "$kernel" \
 	-append 'console=ttyS0 rdinit=/init panic=-1' \
 	-drive "file=$disk,format=raw,if=ide,index=0,media=disk" \
-	2>&1 | tee "$serial_log"
+	2>&1 | tee "$raw_serial_log"
 qemu_status="${PIPESTATUS[0]}"
 set -e
 
 printf 'QEMU_EXIT_STATUS=%s\n' "$qemu_status" | tee "$evidence_dir/qemu-exit-status.txt"
 test "$qemu_status" -ne 124
 test "$qemu_status" -eq 0
+tr -d '\r' <"$raw_serial_log" >"$serial_log"
 grep -Fq 'Linux version 3.0.0' "$serial_log"
 grep -Eiq 'ata_piix|PIIX' "$serial_log"
 grep -Fq 'BLOCK_DEVICE=/dev/sda' "$serial_log"
