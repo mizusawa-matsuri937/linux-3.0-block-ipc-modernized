@@ -12,6 +12,10 @@ rootfs="$(mktemp -d)"
 trap 'rm -rf "$rootfs"' EXIT
 
 mkdir -p "$rootfs"/bin "$rootfs"/dev "$rootfs"/proc "$rootfs"/sys "$rootfs"/tmp
+sudo mknod -m 0600 "$rootfs/dev/console" c 5 1
+sudo mknod -m 0666 "$rootfs/dev/null" c 1 3
+test -c "$rootfs/dev/console"
+test -c "$rootfs/dev/null"
 cp "$busybox_bin" "$rootfs/bin/busybox"
 while IFS= read -r applet; do
 	[ "$applet" = busybox ] || ln -s busybox "$rootfs/bin/$applet"
@@ -95,6 +99,7 @@ chmod 0755 "$rootfs/init" "$rootfs/bin/busybox"
 echo "=== static BusyBox initramfs ==="
 busybox | head -n 2
 file "$rootfs/bin/busybox"
+stat "$rootfs/dev/console" "$rootfs/dev/null"
 if ldd "$rootfs/bin/busybox" 2>&1 | grep -qv 'not a dynamic executable'; then
 	echo "error: BusyBox must be statically linked" >&2
 	exit 1
