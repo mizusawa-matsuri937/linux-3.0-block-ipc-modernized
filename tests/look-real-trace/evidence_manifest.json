@@ -1,0 +1,91 @@
+{
+  "manifest_version": 1,
+  "created_at_utc": "2026-08-27T08:16:24Z",
+  "purpose": "Evidence package for the Fu Linxuan PPT outline section on public real-world block trace replay.",
+  "dataset_source": {
+    "repository_page": "https://traces.cs.umass.edu/docs/traces/storage/",
+    "format_document": "https://skulddata.cs.umass.edu/traces/storage/SPC-Traces.pdf",
+    "download_url": "https://skulddata.cs.umass.edu/traces/storage/WebSearch1.spc.bz2",
+    "download_sha256": "af0fdbd26834387c8b8ad3d5052c8a1310136a1fd3514f00f663726bd679b15a",
+    "source_claim": "The UMass page identifies WebSearch1 as a Search Engine I/O trace and lists the compressed file as 7.6 MB."
+  },
+  "source_screenshots": [
+    {
+      "path": "screenshots/01_dataset_source_UMass_WebSearch1.png",
+      "sha256": "f45ccb2698424352f481164164d95f7e5426c24b4496bda27831b74b5810bf1a",
+      "role": "primary PPT evidence screenshot; official page with repository identity and Search Engine I/O list"
+    },
+    {
+      "path": "screenshots/01b_dataset_source_WebSearch1_detail.png",
+      "sha256": "d2e2b2d00e585c87196f634f00210154635aa2152e70d9a02c678f77b7cef3c2",
+      "role": "detail crop for enlarging the Search Engine I/O and WebSearch1 rows"
+    },
+    {
+      "path": "screenshots/01_dataset_source_UMass_official_page.png",
+      "sha256": "9393dff71662acdf0b1c5c2bca150f4e9493fad7c3439b7a2ac658cb7da0fdab",
+      "role": "full-page archive screenshot"
+    }
+  ],
+  "trace_slice": {
+    "path": "trace_slice.tsv",
+    "sha256": "ef95d0d34666e45798caf67af1ed77d7292af1a0d26e3e1bcc8ab33b6ba6f98e",
+    "selection": "ASU 0 first 256 records in source trace order",
+    "rows": 256
+  },
+  "runtime_evidence": {
+    "raw_serial_log": {
+      "path": "raw_logs/look-throttled-50iops.serial.raw.log",
+      "sha256": "03ea2fa07fd9ebc99192b0c8b74f3c32e3614aa98888b217a04c3cbddec2125e",
+      "authoritative": true
+    },
+    "exact_excerpt": {
+      "path": "screenshots/02_results_evidence_excerpt.txt",
+      "sha256": "be331936aeae9d35f6307b0c04e23e90fb1ce4aca97c69b520ff1960055a496e",
+      "extraction": "CR removed; original serial lines 3, 259-285, and 779-780 retained in original order"
+    },
+    "screenshots": [
+      {
+        "path": "screenshots/02a_test_results_kernel_scheduler.png",
+        "sha256": "ab2de7863a63ae32d47559b14093df2418a1e3d22f48494bfaf27ad3330dedd7",
+        "shows": [
+          "Linux 3.0.0",
+          "GCC 4.8.5",
+          "scheduler before [cfq]",
+          "scheduler after [look]",
+          "max_wait_ms=1000",
+          "front_merges=1",
+          "trace slice SHA-256"
+        ]
+      },
+      {
+        "path": "screenshots/02b_test_results_counts_pass.png",
+        "sha256": "449a33079b228a461b5b83ef223db5747a468d4ff3339f74237eb3455b068ca3",
+        "shows": [
+          "UMass WebSearch1 ASU0 first256",
+          "256 requests submitted",
+          "244 block_rq_insert",
+          "244 block_rq_issue",
+          "PASS real_trace_replay",
+          "guest exit code 0"
+        ]
+      },
+      {
+        "path": "screenshots/02_test_results_linux30_LOOK_replay.png",
+        "sha256": "693c0e7628f699f189a8084a6fb3e997341403c499244ddd29b1dcaeaf70988f",
+        "role": "full exact-excerpt preview archive"
+      }
+    ]
+  },
+  "interpretation": {
+    "allowed": [
+      "The public real-world trace slice completed locally in a Linux 3.0 guest with LOOK active.",
+      "The throttled run recorded matching counts of 244 request insertions and 244 issues and guest exit code 0.",
+      "The observed maximum inserted-not-issued depth was 8 in this run."
+    ],
+    "forbidden": [
+      "LOOK is generally faster or better than CFQ, deadline, or noop.",
+      "The 4.78-second throttled run is directly faster or slower than the 2.89-second unthrottled run.",
+      "The test represents physical rotating-disk performance or preserves the original application exactly."
+    ]
+  }
+}

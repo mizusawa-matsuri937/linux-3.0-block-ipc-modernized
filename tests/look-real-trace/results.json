@@ -1,0 +1,66 @@
+{
+  "test_date": "2026-08-27",
+  "repo_commit": "28c1ea12b2607f1f872bc8c599a3dfb8fbda0061",
+  "source": {
+    "dataset": "UMass WebSearch1 SPC trace",
+    "url": "https://skulddata.cs.umass.edu/traces/storage/WebSearch1.spc.bz2",
+    "sha256": "af0fdbd26834387c8b8ad3d5052c8a1310136a1fd3514f00f663726bd679b15a",
+    "total_rows": 1055448,
+    "read_rows": 1055236,
+    "write_rows": 212,
+    "duration_seconds": 3151.312469
+  },
+  "slice": {
+    "selection": "ASU 0 first 256 records in trace order",
+    "rows": 256,
+    "operation": "read",
+    "trace_duration_seconds": 1.923098,
+    "max_end_byte": 17835212800,
+    "sha256": "ef95d0d34666e45798caf67af1ed77d7292af1a0d26e3e1bcc8ab33b6ba6f98e",
+    "size_counts_bytes": {
+      "8192": 163,
+      "16384": 38,
+      "24576": 14,
+      "32768": 41
+    }
+  },
+  "guest": {
+    "kernel_release": "3.0.0",
+    "architecture": "x86_64",
+    "compiler": "GCC 4.8.5",
+    "scheduler_before": "cfq",
+    "scheduler_during_replay": "look",
+    "look_max_wait_ms": 1000,
+    "look_front_merges": 1,
+    "disk_sectors_512b": 37748736
+  },
+  "runs": [
+    {
+      "id": "look-unthrottled",
+      "qemu_read_iops_limit": null,
+      "submitted_commands": 256,
+      "block_rq_insert": 256,
+      "block_rq_issue": 256,
+      "max_inserted_not_issued": 1,
+      "insert_issue_positional_differences": 0,
+      "guest_elapsed_seconds": 2.89,
+      "guest_exit_code": 0,
+      "status": "PASS",
+      "serial_sha256": "c6be7be9067a0bb8f7e0806164f6914500f54e68e35ac42223945a8adb9a9e7c"
+    },
+    {
+      "id": "look-throttled-50iops",
+      "qemu_read_iops_limit": 50,
+      "submitted_commands": 256,
+      "block_rq_insert": 244,
+      "block_rq_issue": 244,
+      "max_inserted_not_issued": 8,
+      "insert_issue_positional_differences": 77,
+      "guest_elapsed_seconds": 4.78,
+      "guest_exit_code": 0,
+      "status": "PASS",
+      "serial_sha256": "03ea2fa07fd9ebc99192b0c8b74f3c32e3614aa98888b217a04c3cbddec2125e"
+    }
+  ],
+  "conclusion": "A public real-world block trace can be replayed locally through the project's Linux 3.0 LOOK scheduler. The throttled run forms a non-trivial scheduler queue, but this feasibility test does not establish comparative performance superiority."
+}

@@ -1,0 +1,786 @@
+[    0.000000] Initializing cgroup subsys cpuset
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Linux version 3.0.0 (root@acb68420e80d) (gcc version 4.8.5 (GCC) ) #1 SMP Wed Aug 26 03:18:22 UTC 2026
+[    0.000000] Command line: console=ttyS0 rdinit=/init panic=-1
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000]  BIOS-e820: 0000000000000000 - 000000000009fc00 (usable)
+[    0.000000]  BIOS-e820: 000000000009fc00 - 00000000000a0000 (reserved)
+[    0.000000]  BIOS-e820: 00000000000f0000 - 0000000000100000 (reserved)
+[    0.000000]  BIOS-e820: 0000000000100000 - 000000001ffe0000 (usable)
+[    0.000000]  BIOS-e820: 000000001ffe0000 - 0000000020000000 (reserved)
+[    0.000000]  BIOS-e820: 00000000fffc0000 - 0000000100000000 (reserved)
+[    0.000000]  BIOS-e820: 000000fd00000000 - 0000010000000000 (reserved)
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] DMI not present or invalid.
+[    0.000000] No AGP bridge found
+[    0.000000] last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
+[    0.000000] x86 PAT enabled: cpu 0, old 0x7040600070406, new 0x7010600070106
+[    0.000000] found SMP MP-table at [ffff8800000f54c0] f54c0
+[    0.000000] init_memory_mapping: 0000000000000000-000000001ffe0000
+[    0.000000] RAMDISK: 1ffde000 - 1ffe0000
+[    0.000000] ACPI: RSDP 00000000000f52e0 00014 (v00 BOCHS )
+[    0.000000] ACPI: RSDT 000000001ffe2323 00034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACP 000000001ffe21d7 00074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 000000001ffe0040 02197 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: FACS 000000001ffe0000 00040
+[    0.000000] ACPI: APIC 000000001ffe224b 00078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: HPET 000000001ffe22c3 00038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: WAET 000000001ffe22fb 00028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] No NUMA configuration found
+[    0.000000] Faking a node at 0000000000000000-000000001ffe0000
+[    0.000000] Initmem setup node 0 0000000000000000-000000001ffe0000
+[    0.000000]   NODE_DATA [000000001ffd6000 - 000000001ffdafff]
+[    0.000000] Zone PFN ranges:
+[    0.000000]   DMA      0x00000010 -> 0x00001000
+[    0.000000]   DMA32    0x00001000 -> 0x00100000
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start PFN for each node
+[    0.000000] early_node_map[2] active PFN ranges
+[    0.000000]     0: 0x00000010 -> 0x0000009f
+[    0.000000]     0: 0x00000100 -> 0x0001ffe0
+[    0.000000] ACPI: PM-Timer IO Port: 0x608
+[    0.000000] ACPI: LAPIC (acpi_id[0x00] lapic_id[0x00] enabled)
+[    0.000000] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.000000] ACPI: IOAPIC (id[0x00] address[0xfec00000] gsi_base[0])
+[    0.000000] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.000000] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.000000] Using ACPI (MADT) for SMP configuration information
+[    0.000000] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] PM: Registered nosave memory: 000000000009f000 - 00000000000a0000
+[    0.000000] PM: Registered nosave memory: 00000000000a0000 - 00000000000f0000
+[    0.000000] PM: Registered nosave memory: 00000000000f0000 - 0000000000100000
+[    0.000000] Allocating PCI resources starting at 20000000 (gap: 20000000:dffc0000)
+[    0.000000] setup_percpu: NR_CPUS:64 nr_cpumask_bits:64 nr_cpu_ids:1 nr_node_ids:1
+[    0.000000] PERCPU: Embedded 25 pages/cpu @ffff88001fc00000 s70912 r8192 d23296 u2097152
+[    0.000000] Built 1 zonelists in Node order, mobility grouping on.  Total pages: 129130
+[    0.000000] Policy zone: DMA32
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/init panic=-1
+[    0.000000] PID hash table entries: 2048 (order: 2, 16384 bytes)
+[    0.000000] Checking aperture...
+[    0.000000] No AGP bridge found
+[    0.000000] Memory: 499732k/524160k available (6807k kernel code, 452k absent, 23976k reserved, 6049k data, 1728k init)
+[    0.000000] SLUB: Genslabs=15, HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Hierarchical RCU implementation.
+[    0.000000] NR_IRQS:4352 nr_irqs:256 16
+[    0.000000] Console: colour VGA+ 80x25
+[    0.000000] console [ttyS0] enabled
+[    0.000000] Fast TSC calibration using PIT
+[    0.000000] Detected 999.989 MHz processor.
+[    0.004347] Calibrating delay loop (skipped), value calculated using timer frequency.. 1999.97 BogoMIPS (lpj=999989)
+[    0.004690] pid_max: default: 32768 minimum: 301
+[    0.006551] Security Framework initialized
+[    0.006999] SELinux:  Initializing.
+[    0.008835] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes)
+[    0.009120] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes)
+[    0.009521] Mount-cache hash table entries: 256
+[    0.013456] Initializing cgroup subsys cpuacct
+[    0.013644] Initializing cgroup subsys freezer
+[    0.014870] mce: CPU supports 10 MCE banks
+[    0.015226] using AMD E400 aware idle routine
+[    0.015839] SMP alternatives: switching to UP code
+[    0.063321] Freeing SMP alternatives: 24k freed
+[    0.063569] ACPI: Core revision 20110413
+[    0.073993] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.082421] CPU0: AMD QEMU Virtual CPU version 2.5+ stepping 01
+[    0.082992] APIC calibration not consistent with PM-Timer: 125ms instead of 100ms
+[    0.082992] APIC delta adjusted to PM-Timer: 6250046 (7834375)
+[    0.082992] Performance Events: Broken PMU hardware detected, using software events only.
+[    0.084701] MCE: In-kernel MCE decoding enabled.
+[    0.084831] Brought up 1 CPUs
+[    0.084922] Total of 1 processors activated (1999.97 BogoMIPS).
+[    0.087429] devtmpfs: initialized
+[    0.090414] kworker/u:0 used greatest stack depth: 6304 bytes left
+[    0.092800] Time:  8:01:50  Date: 08/27/26
+[    0.093306] NET: Registered protocol family 16
+[    0.093991] kworker/u:0 used greatest stack depth: 6192 bytes left
+[    0.096898] ACPI: bus type pci registered
+[    0.097156] PCI: Using configuration type 1 for base access
+[    0.099991] kworker/u:0 used greatest stack depth: 5904 bytes left
+[    0.112989] bio: create slab <bio-0> at 0
+[    0.120651] ACPI: Interpreter enabled
+[    0.120740] ACPI: (supports S0 S3 S4 S5)
+[    0.120988] ACPI: Using IOAPIC for interrupt routing
+[    0.133692] ACPI: No dock devices found.
+[    0.133810] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.134593] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.135251] pci_root PNP0A03:00: host bridge window [io  0x0000-0x0cf7]
+[    0.135348] pci_root PNP0A03:00: host bridge window [io  0x0d00-0xffff]
+[    0.135456] pci_root PNP0A03:00: host bridge window [mem 0x000a0000-0x000bffff]
+[    0.135553] pci_root PNP0A03:00: host bridge window [mem 0x20000000-0xfebfffff]
+[    0.135648] pci_root PNP0A03:00: host bridge window [mem 0x100000000-0x17fffffff]
+[    0.137527] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.137648] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.141757]  pci0000:00: Unable to request _OSC control (_OSC support mask: 0x1e)
+[    0.146152] ACPI: PCI Interrupt Link [LNKA] (IRQs 5 *10 11)
+[    0.146510] ACPI: PCI Interrupt Link [LNKB] (IRQs 5 *10 11)
+[    0.146698] ACPI: PCI Interrupt Link [LNKC] (IRQs 5 10 *11)
+[    0.146883] ACPI: PCI Interrupt Link [LNKD] (IRQs 5 10 *11)
+[    0.146985] ACPI: PCI Interrupt Link [LNKS] (IRQs *9)
+[    0.148613] vgaarb: device added: PCI:0000:00:02.0,decodes=io+mem,owns=io+mem,locks=none
+[    0.148749] vgaarb: loaded
+[    0.148802] vgaarb: bridge control possible 0000:00:02.0
+[    0.149573] SCSI subsystem initialized
+[    0.150661] usbcore: registered new interface driver usbfs
+[    0.150985] usbcore: registered new interface driver hub
+[    0.151132] usbcore: registered new device driver usb
+[    0.152084] Advanced Linux Sound Architecture Driver Version 1.0.24.
+[    0.152190] PCI: Using ACPI for IRQ routing
+[    0.155876] cfg80211: Calling CRDA to update world regulatory domain
+[    0.156707] NetLabel: Initializing
+[    0.156765] NetLabel:  domain hash size = 128
+[    0.156826] NetLabel:  protocols = UNLABELED CIPSOv4
+[    0.156984] NetLabel:  unlabeled traffic allowed by default
+[    0.157726] HPET: 3 timers in total, 0 timers will be used for per-cpu timer
+[    0.157966] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.157984] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.163401] Switching to clocksource hpet
+[    0.163904] Switched to NOHz mode on CPU #0
+[    0.172400] pnp: PnP ACPI init
+[    0.172532] ACPI: bus type pnp registered
+[    0.175149] pnp 00:08: IRQ 4 override to edge, high
+[    0.176243] pnp: PnP ACPI: found 11 devices
+[    0.176326] ACPI: ACPI bus type pnp unregistered
+[    0.191059] NET: Registered protocol family 2
+[    0.191759] IP route cache hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.193630] TCP established hash table entries: 16384 (order: 6, 262144 bytes)
+[    0.194151] TCP bind hash table entries: 16384 (order: 6, 262144 bytes)
+[    0.194391] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.194518] TCP reno registered
+[    0.194608] UDP hash table entries: 256 (order: 1, 8192 bytes)
+[    0.194749] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+[    0.195648] NET: Registered protocol family 1
+[    0.196687] RPC: Registered named UNIX socket transport module.
+[    0.196793] RPC: Registered udp transport module.
+[    0.196863] RPC: Registered tcp transport module.
+[    0.196929] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.197078] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.197195] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.197368] pci 0000:00:01.0: Activating ISA DMA hang workarounds
+[    0.230062] Trying to unpack rootfs image as initramfs...
+[    0.231184] Freeing initrd memory: 8k freed
+[    0.234068] microcode: CPU0: family 15 not supported
+[    0.236383] audit: initializing netlink socket (disabled)
+[    0.236737] type=2000 audit(1787817710.235:1): initialized
+[    0.272454] HugeTLB registered 2 MB page size, pre-allocated 0 pages
+[    0.281570] VFS: Disk quotas dquot_6.5.2
+[    0.281959] Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.285192] msgmni has been set to 976
+[    0.287678] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 253)
+[    0.287869] io scheduler noop registered
+[    0.287940] io scheduler deadline registered
+[    0.287956] io scheduler look registered
+[    0.287956] io scheduler cfq registered (default)
+[    0.289214] pci_hotplug: PCI Hot Plug PCI Core version: 0.5
+[    0.290503] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+[    0.290672] ACPI: Power Button [PWRF]
+[    0.294516] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+ÿ[    0.572858] serial8250: ttyS0 at I/O 0x3f8 (irq = 4) is a 16550A
+[    0.601319] 00:08: ttyS0 at I/O 0x3f8 (irq = 4) is a 16550A
+[    0.603522] Non-volatile memory driver v1.3
+[    0.603942] Linux agpgart interface v0.103
+[    0.605368] [drm] Initialized drm 1.1.0 20060810
+[    0.605528] [drm:i915_init] *ERROR* drm/i915 can't work without intel_agp module!
+[    0.612352] brd: module loaded
+[    0.615859] loop: module loaded
+[    0.622559] scsi0 : ata_piix
+[    0.623394] scsi1 : ata_piix
+[    0.623901] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc000 irq 14
+[    0.624049] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc008 irq 15
+[    0.627110] e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI
+[    0.627253] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.627449] e100: Intel(R) PRO/100 Network Driver, 3.5.24-k2-NAPI
+[    0.627449] e100: Copyright(c) 1999-2006 Intel Corporation
+[    0.627985] sky2: driver version 1.28
+[    0.628870] console [netcon0] enabled
+[    0.628905] netconsole: network logging started
+[    0.629979] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    0.630205] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    0.630585] uhci_hcd: USB Universal Host Controller Interface driver
+[    0.630959] usbcore: registered new interface driver usblp
+[    0.631062] Initializing USB Mass Storage driver...
+[    0.631239] usbcore: registered new interface driver usb-storage
+[    0.631349] USB Mass Storage support registered.
+[    0.631488] usbcore: registered new interface driver libusual
+[    0.632227] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    0.633769] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.633880] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.635081] mousedev: PS/2 mouse device common for all mice
+[    0.637049] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    0.638287] rtc_cmos 00:09: RTC can wake from S4
+[    0.640279] rtc_cmos 00:09: rtc core: registered rtc_cmos as rtc0
+[    0.640782] rtc0: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    0.642077] device-mapper: ioctl: 4.20.0-ioctl (2011-02-02) initialised: dm-devel@redhat.com
+[    0.642641] cpuidle: using governor ladder
+[    0.642750] cpuidle: using governor menu
+[    0.642823] EFI Variables Facility v0.08 2004-May-17
+[    0.645160] usbcore: registered new interface driver usbhid
+[    0.645261] usbhid: USB HID core driver
+[    0.650454] ALSA device list:
+[    0.650524]   No soundcards found.
+[    0.650677] Netfilter messages via NETLINK v0.30.
+[    0.651177] nf_conntrack version 0.5.0 (3904 buckets, 15616 max)
+[    0.652039] ctnetlink v0.93: registering with nfnetlink.
+[    0.654336] ip_tables: (C) 2000-2006 Netfilter Core Team
+[    0.655700] TCP cubic registered
+[    0.655763] Initializing XFRM netlink socket
+[    0.656771] NET: Registered protocol family 10
+[    0.661040] ip6_tables: (C) 2000-2006 Netfilter Core Team
+[    0.661983] IPv6 over IPv4 tunneling driver
+[    0.663821] NET: Registered protocol family 17
+[    0.664241] Registering the dns_resolver key type
+[    0.665651] registered taskstats version 1
+[    0.666996]   Magic number: 6:849:18
+[    0.782997] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    0.784530] ata1.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+[    0.784684] ata1.00: 37748736 sectors, multi 16: LBA48 
+[    0.785138] ata2.00: configured for MWDMA2
+[    0.786179] ata1.00: configured for MWDMA2
+[    0.793575] scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    0.796322] sd 0:0:0:0: [sda] 37748736 512-byte logical blocks: (19.3 GB/18.0 GiB)
+[    0.797617] sd 0:0:0:0: [sda] Write Protect is off
+[    0.797967] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    0.805074] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[    0.805963]  sda: unknown partition table
+[    0.808044] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    0.809417] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.811299] sr0: scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    0.811511] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    0.813078] sr 1:0:0:0: Attached scsi generic sg1 type 5
+[    0.822226] Freeing unused kernel memory: 1728k freed
+[    0.856971] Write protecting the kernel read-only data: 12288k
+[    0.858473] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[    0.868666] Freeing unused kernel memory: 1364k freed
+[    0.881355] Freeing unused kernel memory: 1744k freed
+RTR_BEGIN=1
+RTR_KERNEL_RELEASE=3.0.0
+RTR_ARCH=x86_64
+RTR_CMDLINE=console=ttyS0 rdinit=/init panic=-1
+[    0.959500] busybox used greatest stack depth: 5704 bytes left
+RTR_BLOCK_SECTORS=37748736
+RTR_SCHEDULERS_BEFORE=noop deadline look [cfq] 
+RTR_SCHEDULERS_AFTER=noop deadline [look] cfq 
+RTR_LOOK_MAX_WAIT_MS=1000
+RTR_LOOK_FRONT_MERGES=1
+RTR_TRACE_SLICE_SHA256=ef95d0d34666e45798caf67af1ed77d7292af1a0d26e3e1bcc8ab33b6ba6f98e
+RTR_REPLAY_BEGIN=1
+[    1.010999] busybox used greatest stack depth: 5400 bytes left
+[    1.233147] Refined TSC clocksource calibration: 999.994 MHz.
+[    1.233391] Switching to clocksource tsc
+RTR_REPLAY_END=1
+RTR_SOURCE=UMass_WebSearch1_ASU0_first256
+RTR_SOURCE_TRACE_ROWS=1055448
+RTR_REQUESTS_SUBMITTED=256
+RTR_BATCH_SIZE=16
+RTR_BATCH_BARRIERS=16
+RTR_BAD_DD_RECORD_LOGS=0
+RTR_GUEST_UPTIME_START=0.99
+RTR_GUEST_UPTIME_END=5.77
+RTR_BLOCK_RQ_INSERT_COUNT=244
+RTR_BLOCK_RQ_ISSUE_COUNT=244
+RTR_BLOCK_TRACE_BEGIN=1
+# tracer: nop
+#
+#           TASK-PID    CPU#    TIMESTAMP  FUNCTION
+#              | |       |          |         |
+           <...>-854   [000]     1.169135: block_rq_insert: 8,0 R 0 () 657728 + 16 [busybox]
+           <...>-854   [000]     1.169700: block_rq_issue: 8,0 R 0 () 657728 + 16 [busybox]
+           <...>-856   [000]     1.179265: block_rq_insert: 8,0 R 0 () 34567136 + 64 [busybox]
+           <...>-856   [000]     1.179282: block_rq_issue: 8,0 R 0 () 34567136 + 64 [busybox]
+           <...>-858   [000]     1.184938: block_rq_insert: 8,0 R 0 () 32234560 + 16 [busybox]
+           <...>-858   [000]     1.184963: block_rq_issue: 8,0 R 0 () 32234560 + 16 [busybox]
+           <...>-860   [000]     1.204463: block_rq_insert: 8,0 R 0 () 32234576 + 16 [busybox]
+           <...>-860   [000]     1.204491: block_rq_issue: 8,0 R 0 () 32234576 + 16 [busybox]
+           <...>-862   [000]     1.208300: block_rq_insert: 8,0 R 0 () 983392 + 16 [busybox]
+           <...>-862   [000]     1.208312: block_rq_issue: 8,0 R 0 () 983392 + 16 [busybox]
+           <...>-864   [000]     1.231464: block_rq_insert: 8,0 R 0 () 21389536 + 64 [busybox]
+           <...>-864   [000]     1.231491: block_rq_issue: 8,0 R 0 () 21389536 + 64 [busybox]
+           <...>-866   [000]     1.235544: block_rq_insert: 8,0 R 0 () 21389600 + 32 [busybox]
+           <...>-866   [000]     1.235553: block_rq_issue: 8,0 R 0 () 21389600 + 32 [busybox]
+           <...>-868   [000]     1.239048: block_rq_insert: 8,0 R 0 () 21389664 + 16 [busybox]
+           <...>-868   [000]     1.239066: block_rq_issue: 8,0 R 0 () 21389664 + 16 [busybox]
+           <...>-870   [000]     1.242900: block_rq_insert: 8,0 R 0 () 19176544 + 16 [busybox]
+           <...>-870   [000]     1.242921: block_rq_issue: 8,0 R 0 () 19176544 + 16 [busybox]
+           <...>-872   [000]     1.255806: block_rq_insert: 8,0 R 0 () 31552896 + 64 [busybox]
+           <...>-872   [000]     1.255822: block_rq_issue: 8,0 R 0 () 31552896 + 64 [busybox]
+           <...>-874   [000]     1.264401: block_rq_insert: 8,0 R 0 () 34567200 + 64 [busybox]
+           <...>-874   [000]     1.264415: block_rq_issue: 8,0 R 0 () 34567200 + 64 [busybox]
+           <...>-876   [000]     1.274809: block_rq_insert: 8,0 R 0 () 19273056 + 64 [busybox]
+           <...>-876   [000]     1.274825: block_rq_issue: 8,0 R 0 () 19273056 + 64 [busybox]
+           <...>-878   [000]     1.277854: block_rq_insert: 8,0 R 0 () 22189200 + 16 [busybox]
+           <...>-878   [000]     1.277867: block_rq_issue: 8,0 R 0 () 22189200 + 16 [busybox]
+           <...>-880   [000]     1.281813: block_rq_insert: 8,0 R 0 () 31552960 + 64 [busybox]
+           <...>-882   [000]     1.285802: block_rq_insert: 8,0 R 0 () 34491536 + 16 [busybox]
+           <...>-884   [000]     1.289032: block_rq_insert: 8,0 R 0 () 21389680 + 16 [busybox]
+          <idle>-0     [000]     1.292483: block_rq_issue: 8,0 R 0 () 31552960 + 64 [swapper]
+          <idle>-0     [000]     1.313136: block_rq_issue: 8,0 R 0 () 34491536 + 16 [swapper]
+          <idle>-0     [000]     1.334014: block_rq_issue: 8,0 R 0 () 21389680 + 16 [swapper]
+           <...>-886   [000]     1.403834: block_rq_insert: 8,0 R 0 () 30701824 + 16 [busybox]
+           <...>-886   [000]     1.403858: block_rq_issue: 8,0 R 0 () 30701824 + 16 [busybox]
+           <...>-888   [000]     1.408616: block_rq_insert: 8,0 R 0 () 19273120 + 32 [busybox]
+           <...>-888   [000]     1.408632: block_rq_issue: 8,0 R 0 () 19273120 + 32 [busybox]
+           <...>-890   [000]     1.414114: block_rq_insert: 8,0 R 0 () 19273248 + 32 [busybox]
+           <...>-890   [000]     1.414130: block_rq_issue: 8,0 R 0 () 19273248 + 32 [busybox]
+           <...>-892   [000]     1.416537: block_rq_insert: 8,0 R 0 () 22189216 + 16 [busybox]
+           <...>-892   [000]     1.416547: block_rq_issue: 8,0 R 0 () 22189216 + 16 [busybox]
+           <...>-894   [000]     1.448892: block_rq_insert: 8,0 R 0 () 21679168 + 32 [busybox]
+           <...>-894   [000]     1.448914: block_rq_issue: 8,0 R 0 () 21679168 + 32 [busybox]
+           <...>-896   [000]     1.463675: block_rq_insert: 8,0 R 0 () 20882400 + 16 [busybox]
+           <...>-896   [000]     1.463693: block_rq_issue: 8,0 R 0 () 20882400 + 16 [busybox]
+           <...>-898   [000]     1.468053: block_rq_insert: 8,0 R 0 () 22178944 + 64 [busybox]
+           <...>-900   [000]     1.473318: block_rq_issue: 8,0 R 0 () 22178944 + 64 [busybox]
+           <...>-900   [000]     1.476456: block_rq_insert: 8,0 R 0 () 22179008 + 16 [busybox]
+           <...>-902   [000]     1.479209: block_rq_insert: 8,0 R 0 () 22966384 + 16 [busybox]
+          <idle>-0     [000]     1.491497: block_rq_issue: 8,0 R 0 () 22179008 + 16 [swapper]
+           <...>-904   [000]     1.495896: block_rq_insert: 8,0 R 0 () 22966496 + 32 [busybox]
+          <idle>-0     [000]     1.512611: block_rq_issue: 8,0 R 0 () 22966384 + 16 [swapper]
+           <...>-906   [000]     1.526981: block_rq_insert: 8,0 R 0 () 30689136 + 16 [busybox]
+          <idle>-0     [000]     1.532304: block_rq_issue: 8,0 R 0 () 22966496 + 32 [swapper]
+           <...>-908   [000]     1.539847: block_rq_insert: 8,0 R 0 () 30687088 + 16 [busybox]
+          <idle>-0     [000]     1.552487: block_rq_issue: 8,0 R 0 () 30687088 + 16 [swapper]
+          <idle>-0     [000]     1.573858: block_rq_issue: 8,0 R 0 () 30689136 + 16 [swapper]
+           <...>-910   [000]     1.585646: block_rq_insert: 8,0 R 0 () 31243584 + 16 [busybox]
+          <idle>-0     [000]     1.592423: block_rq_issue: 8,0 R 0 () 31243584 + 16 [swapper]
+           <...>-912   [000]     1.598286: block_rq_insert: 8,0 R 0 () 31073616 + 16 [busybox]
+           <...>-914   [000]     1.609434: block_rq_insert: 8,0 R 0 () 31243600 + 64 [busybox]
+           <...>-916   [000]     1.612766: block_rq_issue: 8,0 R 0 () 31243600 + 112 [busybox]
+          <idle>-0     [000]     1.632572: block_rq_issue: 8,0 R 0 () 31073616 + 16 [swapper]
+           <...>-918   [000]     1.700811: block_rq_insert: 8,0 R 0 () 518256 + 16 [busybox]
+           <...>-918   [000]     1.700838: block_rq_issue: 8,0 R 0 () 518256 + 16 [busybox]
+           <...>-920   [000]     1.722550: block_rq_insert: 8,0 R 0 () 22189376 + 16 [busybox]
+           <...>-920   [000]     1.722578: block_rq_issue: 8,0 R 0 () 22189376 + 16 [busybox]
+           <...>-922   [000]     1.735167: block_rq_insert: 8,0 R 0 () 31477440 + 48 [busybox]
+           <...>-922   [000]     1.735180: block_rq_issue: 8,0 R 0 () 31477440 + 48 [busybox]
+           <...>-924   [000]     1.796389: block_rq_insert: 8,0 R 0 () 19733120 + 48 [busybox]
+           <...>-924   [000]     1.796422: block_rq_issue: 8,0 R 0 () 19733120 + 48 [busybox]
+           <...>-926   [000]     1.801717: block_rq_insert: 8,0 R 0 () 32877408 + 32 [busybox]
+           <...>-926   [000]     1.801736: block_rq_issue: 8,0 R 0 () 32877408 + 32 [busybox]
+           <...>-928   [000]     1.809227: block_rq_insert: 8,0 R 0 () 21389696 + 64 [busybox]
+           <...>-928   [000]     1.809249: block_rq_issue: 8,0 R 0 () 21389696 + 64 [busybox]
+           <...>-930   [000]     1.814253: block_rq_insert: 8,0 R 0 () 21389760 + 32 [busybox]
+           <...>-930   [000]     1.814273: block_rq_issue: 8,0 R 0 () 21389760 + 32 [busybox]
+           <...>-932   [000]     1.818238: block_rq_insert: 8,0 R 0 () 21389888 + 16 [busybox]
+           <...>-932   [000]     1.818250: block_rq_issue: 8,0 R 0 () 21389888 + 16 [busybox]
+           <...>-934   [000]     1.829458: block_rq_insert: 8,0 R 0 () 30812176 + 16 [busybox]
+           <...>-934   [000]     1.829479: block_rq_issue: 8,0 R 0 () 30812176 + 16 [busybox]
+           <...>-936   [000]     1.840238: block_rq_insert: 8,0 R 0 () 22189616 + 16 [busybox]
+           <...>-936   [000]     1.840259: block_rq_issue: 8,0 R 0 () 22189616 + 16 [busybox]
+           <...>-938   [000]     1.843420: block_rq_insert: 8,0 R 0 () 21710880 + 16 [busybox]
+           <...>-940   [000]     1.847414: block_rq_insert: 8,0 R 0 () 21064672 + 16 [busybox]
+          <idle>-0     [000]     1.852303: block_rq_issue: 8,0 R 0 () 21710880 + 16 [swapper]
+           <...>-942   [000]     1.859701: block_rq_insert: 8,0 R 0 () 34834336 + 64 [busybox]
+           <...>-944   [000]     1.867259: block_rq_insert: 8,0 R 0 () 155312 + 16 [busybox]
+           <...>-946   [000]     1.872175: block_rq_issue: 8,0 R 0 () 21064672 + 16 [busybox]
+           <...>-946   [000]     1.873539: block_rq_insert: 8,0 R 0 () 22189648 + 16 [busybox]
+           <...>-948   [000]     1.875429: block_rq_insert: 8,0 R 0 () 30714448 + 16 [busybox]
+          <idle>-0     [000]     1.894131: block_rq_issue: 8,0 R 0 () 155312 + 16 [swapper]
+          <idle>-0     [000]     1.913553: block_rq_issue: 8,0 R 0 () 22189648 + 16 [swapper]
+          <idle>-0     [000]     1.934435: block_rq_issue: 8,0 R 0 () 30714448 + 16 [swapper]
+          <idle>-0     [000]     1.952420: block_rq_issue: 8,0 R 0 () 34834336 + 64 [swapper]
+           <...>-950   [000]     2.004000: block_rq_insert: 8,0 R 0 () 23510832 + 16 [busybox]
+           <...>-950   [000]     2.004032: block_rq_issue: 8,0 R 0 () 23510832 + 16 [busybox]
+           <...>-952   [000]     2.009797: block_rq_insert: 8,0 R 0 () 30942832 + 16 [busybox]
+           <...>-952   [000]     2.009817: block_rq_issue: 8,0 R 0 () 30942832 + 16 [busybox]
+           <...>-954   [000]     2.029667: block_rq_insert: 8,0 R 0 () 22966688 + 64 [busybox]
+           <...>-954   [000]     2.029692: block_rq_issue: 8,0 R 0 () 22966688 + 64 [busybox]
+           <...>-956   [000]     2.034246: block_rq_insert: 8,0 R 0 () 22966752 + 32 [busybox]
+           <...>-956   [000]     2.034268: block_rq_issue: 8,0 R 0 () 22966752 + 32 [busybox]
+           <...>-958   [000]     2.037151: block_rq_insert: 8,0 R 0 () 21710896 + 16 [busybox]
+           <...>-960   [000]     2.041104: block_rq_insert: 8,0 R 0 () 30872336 + 16 [busybox]
+          <idle>-0     [000]     2.053481: block_rq_issue: 8,0 R 0 () 21710896 + 16 [swapper]
+           <...>-962   [000]     2.058476: block_rq_insert: 8,0 R 0 () 155328 + 48 [busybox]
+           <...>-964   [000]     2.062691: block_rq_insert: 8,0 R 0 () 31017648 + 16 [busybox]
+           <...>-966   [000]     2.069933: block_rq_insert: 8,0 R 0 () 32234592 + 48 [busybox]
+           <...>-969   [000]     2.071981: block_rq_issue: 8,0 R 0 () 155328 + 48 [busybox]
+           <...>-968   [000]     2.074366: block_rq_insert: 8,0 R 0 () 19733168 + 64 [busybox]
+           <...>-970   [000]     2.079537: block_rq_insert: 8,0 R 0 () 30900176 + 16 [busybox]
+           <...>-972   [000]     2.082530: block_rq_insert: 8,0 R 0 () 22966784 + 32 [busybox]
+          <idle>-0     [000]     2.093370: block_rq_issue: 8,0 R 0 () 19733168 + 64 [swapper]
+           <...>-974   [000]     2.104392: block_rq_insert: 8,0 R 0 () 30578560 + 16 [busybox]
+          <idle>-0     [000]     2.112267: block_rq_issue: 8,0 R 0 () 22966784 + 32 [swapper]
+           <...>-976   [000]     2.116346: block_rq_insert: 8,0 R 0 () 21064688 + 16 [busybox]
+           <...>-978   [000]     2.123427: block_rq_insert: 8,0 R 0 () 21710928 + 16 [busybox]
+          <idle>-0     [000]     2.132170: block_rq_issue: 8,0 R 0 () 30578560 + 16 [swapper]
+           <...>-980   [000]     2.135792: block_rq_insert: 8,0 R 0 () 30566256 + 16 [busybox]
+          <idle>-0     [000]     2.152527: block_rq_issue: 8,0 R 0 () 30872336 + 16 [swapper]
+          <idle>-0     [000]     2.174622: block_rq_issue: 8,0 R 0 () 30900176 + 16 [swapper]
+          <idle>-0     [000]     2.193659: block_rq_issue: 8,0 R 0 () 31017648 + 16 [swapper]
+          <idle>-0     [000]     2.214489: block_rq_issue: 8,0 R 0 () 32234592 + 48 [swapper]
+          <idle>-0     [000]     2.233832: block_rq_issue: 8,0 R 0 () 30566256 + 16 [swapper]
+          <idle>-0     [000]     2.254638: block_rq_issue: 8,0 R 0 () 21710928 + 16 [swapper]
+          <idle>-0     [000]     2.274279: block_rq_issue: 8,0 R 0 () 21064688 + 16 [swapper]
+           <...>-982   [000]     2.332032: block_rq_insert: 8,0 R 0 () 31397648 + 16 [busybox]
+           <...>-982   [000]     2.332085: block_rq_issue: 8,0 R 0 () 31397648 + 16 [busybox]
+           <...>-984   [000]     2.344174: block_rq_insert: 8,0 R 0 () 31007088 + 16 [busybox]
+           <...>-984   [000]     2.344189: block_rq_issue: 8,0 R 0 () 31007088 + 16 [busybox]
+           <...>-986   [000]     2.349164: block_rq_insert: 8,0 R 0 () 32234688 + 16 [busybox]
+           <...>-986   [000]     2.349190: block_rq_issue: 8,0 R 0 () 32234688 + 16 [busybox]
+           <...>-988   [000]     2.360556: block_rq_insert: 8,0 R 0 () 32782656 + 16 [busybox]
+           <...>-988   [000]     2.360565: block_rq_issue: 8,0 R 0 () 32782656 + 16 [busybox]
+           <...>-990   [000]     2.379738: block_rq_insert: 8,0 R 0 () 31471392 + 16 [busybox]
+           <...>-990   [000]     2.379765: block_rq_issue: 8,0 R 0 () 31471392 + 16 [busybox]
+           <...>-992   [000]     2.387044: block_rq_insert: 8,0 R 0 () 19733232 + 16 [busybox]
+          <idle>-0     [000]     2.392261: block_rq_issue: 8,0 R 0 () 19733232 + 16 [swapper]
+           <...>-994   [000]     2.403587: block_rq_insert: 8,0 R 0 () 21064704 + 16 [busybox]
+          <idle>-0     [000]     2.411715: block_rq_issue: 8,0 R 0 () 21064704 + 16 [swapper]
+           <...>-996   [000]     2.418940: block_rq_insert: 8,0 R 0 () 19273408 + 64 [busybox]
+           <...>-998   [000]     2.429651: block_rq_insert: 8,0 R 0 () 18104000 + 16 [busybox]
+           <...>-1001  [000]     2.432108: block_rq_issue: 8,0 R 0 () 19273408 + 64 [busybox]
+           <...>-1000  [000]     2.436196: block_rq_insert: 8,0 R 0 () 32887648 + 16 [busybox]
+          <idle>-0     [000]     2.454134: block_rq_issue: 8,0 R 0 () 18104000 + 16 [swapper]
+           <...>-1002  [000]     2.459225: block_rq_insert: 8,0 R 0 () 19273472 + 32 [busybox]
+           <...>-1004  [000]     2.462805: block_rq_insert: 8,0 R 0 () 19273536 + 32 [busybox]
+          <idle>-0     [000]     2.471512: block_rq_issue: 8,0 R 0 () 19273472 + 32 [swapper]
+           <...>-1006  [000]     2.475744: block_rq_insert: 8,0 R 0 () 32349824 + 16 [busybox]
+           <...>-1008  [000]     2.479083: block_rq_insert: 8,0 R 0 () 30912288 + 16 [busybox]
+           <...>-1010  [000]     2.488488: block_rq_insert: 8,0 R 0 () 662240 + 16 [busybox]
+          <idle>-0     [000]     2.492600: block_rq_issue: 8,0 R 0 () 19273536 + 32 [swapper]
+           <...>-1012  [000]     2.500293: block_rq_insert: 8,0 R 0 () 18764592 + 16 [busybox]
+          <idle>-0     [000]     2.512298: block_rq_issue: 8,0 R 0 () 30912288 + 16 [swapper]
+          <idle>-0     [000]     2.534410: block_rq_issue: 8,0 R 0 () 32349824 + 16 [swapper]
+          <idle>-0     [000]     2.552435: block_rq_issue: 8,0 R 0 () 32887648 + 16 [swapper]
+          <idle>-0     [000]     2.574432: block_rq_issue: 8,0 R 0 () 18764592 + 16 [swapper]
+          <idle>-0     [000]     2.593641: block_rq_issue: 8,0 R 0 () 662240 + 16 [swapper]
+           <...>-1014  [000]     2.654066: block_rq_insert: 8,0 R 0 () 32349840 + 64 [busybox]
+           <...>-1014  [000]     2.654100: block_rq_issue: 8,0 R 0 () 32349840 + 64 [busybox]
+           <...>-1016  [000]     2.661010: block_rq_insert: 8,0 R 0 () 32349904 + 16 [busybox]
+           <...>-1016  [000]     2.661036: block_rq_issue: 8,0 R 0 () 32349904 + 16 [busybox]
+           <...>-1018  [000]     2.679365: block_rq_insert: 8,0 R 0 () 21064720 + 16 [busybox]
+           <...>-1018  [000]     2.679389: block_rq_issue: 8,0 R 0 () 21064720 + 16 [busybox]
+           <...>-1020  [000]     2.688369: block_rq_insert: 8,0 R 0 () 30626784 + 16 [busybox]
+           <...>-1020  [000]     2.688403: block_rq_issue: 8,0 R 0 () 30626784 + 16 [busybox]
+           <...>-1022  [000]     2.691120: block_rq_insert: 8,0 R 0 () 671024 + 16 [busybox]
+          <idle>-0     [000]     2.691941: block_rq_issue: 8,0 R 0 () 671024 + 16 [swapper]
+           <...>-1024  [000]     2.718083: block_rq_insert: 8,0 R 0 () 30912608 + 16 [busybox]
+           <...>-1024  [000]     2.718109: block_rq_issue: 8,0 R 0 () 30912608 + 16 [busybox]
+           <...>-1026  [000]     2.738904: block_rq_insert: 8,0 R 0 () 18104016 + 64 [busybox]
+           <...>-1026  [000]     2.738929: block_rq_issue: 8,0 R 0 () 18104016 + 64 [busybox]
+           <...>-1028  [000]     2.742556: block_rq_insert: 8,0 R 0 () 18104080 + 48 [busybox]
+          <idle>-0     [000]     2.752503: block_rq_issue: 8,0 R 0 () 18104080 + 48 [swapper]
+           <...>-1030  [000]     2.770407: block_rq_insert: 8,0 R 0 () 32887664 + 64 [busybox]
+           <...>-1033  [000]     2.772389: block_rq_issue: 8,0 R 0 () 32887664 + 64 [busybox]
+           <...>-1032  [000]     2.775317: block_rq_insert: 8,0 R 0 () 32887728 + 48 [busybox]
+          <idle>-0     [000]     2.794327: block_rq_issue: 8,0 R 0 () 32887728 + 48 [swapper]
+           <...>-1034  [000]     2.799238: block_rq_insert: 8,0 R 0 () 23510976 + 16 [busybox]
+           <...>-1036  [000]     2.803404: block_rq_insert: 8,0 R 0 () 30813840 + 16 [busybox]
+          <idle>-0     [000]     2.812917: block_rq_issue: 8,0 R 0 () 30813840 + 16 [swapper]
+           <...>-1038  [000]     2.824858: block_rq_insert: 8,0 R 0 () 22966944 + 16 [busybox]
+           <...>-1040  [000]     2.831780: block_rq_issue: 8,0 R 0 () 23510976 + 16 [init]
+           <...>-1042  [000]     2.851649: block_rq_issue: 8,0 R 0 () 22966944 + 80 [busybox]
+           <...>-1042  [000]     2.854223: block_rq_insert: 8,0 R 0 () 22967024 + 16 [busybox]
+           <...>-1044  [000]     2.855690: block_rq_insert: 8,0 R 0 () 22967136 + 32 [busybox]
+          <idle>-0     [000]     2.873930: block_rq_issue: 8,0 R 0 () 22967024 + 16 [swapper]
+          <idle>-0     [000]     2.893633: block_rq_issue: 8,0 R 0 () 22967136 + 32 [swapper]
+           <...>-1046  [000]     2.949791: block_rq_insert: 8,0 R 0 () 21390048 + 64 [busybox]
+           <...>-1046  [000]     2.949819: block_rq_issue: 8,0 R 0 () 21390048 + 64 [busybox]
+           <...>-1048  [000]     2.955474: block_rq_insert: 8,0 R 0 () 21390112 + 32 [busybox]
+           <...>-1048  [000]     2.955497: block_rq_issue: 8,0 R 0 () 21390112 + 32 [busybox]
+           <...>-1050  [000]     2.959459: block_rq_insert: 8,0 R 0 () 21390176 + 32 [busybox]
+           <...>-1050  [000]     2.959478: block_rq_issue: 8,0 R 0 () 21390176 + 32 [busybox]
+           <...>-1052  [000]     2.967996: block_rq_insert: 8,0 R 0 () 22190640 + 16 [busybox]
+          <idle>-0     [000]     2.971660: block_rq_issue: 8,0 R 0 () 22190640 + 16 [swapper]
+           <...>-1054  [000]     2.975983: block_rq_insert: 8,0 R 0 () 21064736 + 16 [busybox]
+          <idle>-0     [000]     2.995067: block_rq_issue: 8,0 R 0 () 21064736 + 16 [swapper]
+           <...>-1056  [000]     2.999494: block_rq_insert: 8,0 R 0 () 22190672 + 16 [busybox]
+           <...>-1058  [000]     3.003006: block_rq_insert: 8,0 R 0 () 33925616 + 16 [busybox]
+          <idle>-0     [000]     3.012364: block_rq_issue: 8,0 R 0 () 22190672 + 16 [swapper]
+           <...>-1060  [000]     3.023101: block_rq_insert: 8,0 R 0 () 22190736 + 16 [busybox]
+          <idle>-0     [000]     3.032559: block_rq_issue: 8,0 R 0 () 22190736 + 16 [swapper]
+           <...>-1062  [000]     3.037541: block_rq_insert: 8,0 R 0 () 31477488 + 16 [busybox]
+          <idle>-0     [000]     3.053956: block_rq_issue: 8,0 R 0 () 31477488 + 16 [swapper]
+          <idle>-0     [000]     3.073460: block_rq_issue: 8,0 R 0 () 33925616 + 16 [swapper]
+           <...>-1064  [000]     3.078971: block_rq_insert: 8,0 R 0 () 518848 + 16 [busybox]
+          <idle>-0     [000]     3.094427: block_rq_issue: 8,0 R 0 () 518848 + 16 [swapper]
+           <...>-1066  [000]     3.099647: block_rq_insert: 8,0 R 0 () 664528 + 16 [busybox]
+           <...>-1068  [000]     3.106489: block_rq_insert: 8,0 R 0 () 21064752 + 16 [busybox]
+          <idle>-0     [000]     3.111854: block_rq_issue: 8,0 R 0 () 664528 + 16 [swapper]
+           <...>-1070  [000]     3.116705: block_rq_insert: 8,0 R 0 () 23511264 + 16 [busybox]
+           <...>-1072  [000]     3.123495: block_rq_insert: 8,0 R 0 () 33969328 + 16 [busybox]
+          <idle>-0     [000]     3.131744: block_rq_issue: 8,0 R 0 () 21064752 + 16 [swapper]
+           <...>-1074  [000]     3.136516: block_rq_insert: 8,0 R 0 () 31103008 + 16 [busybox]
+            init-1     [000]     3.152543: block_rq_issue: 8,0 R 0 () 23511264 + 16 [init]
+           <...>-1076  [000]     3.154896: block_rq_insert: 8,0 R 0 () 23511296 + 16 [busybox]
+          <idle>-0     [000]     3.173911: block_rq_issue: 8,0 R 0 () 23511296 + 16 [swapper]
+          <idle>-0     [000]     3.192539: block_rq_issue: 8,0 R 0 () 31103008 + 16 [swapper]
+          <idle>-0     [000]     3.214444: block_rq_issue: 8,0 R 0 () 33969328 + 16 [swapper]
+           <...>-1078  [000]     3.267695: block_rq_insert: 8,0 R 0 () 32234720 + 48 [busybox]
+           <...>-1078  [000]     3.267725: block_rq_issue: 8,0 R 0 () 32234720 + 48 [busybox]
+           <...>-1080  [000]     3.275857: block_rq_insert: 8,0 R 0 () 20755840 + 64 [busybox]
+           <...>-1080  [000]     3.275879: block_rq_issue: 8,0 R 0 () 20755840 + 64 [busybox]
+           <...>-1082  [000]     3.280515: block_rq_insert: 8,0 R 0 () 20755904 + 16 [busybox]
+           <...>-1082  [000]     3.280531: block_rq_issue: 8,0 R 0 () 20755904 + 16 [busybox]
+           <...>-1084  [000]     3.320634: block_rq_insert: 8,0 R 0 () 32234768 + 64 [busybox]
+           <...>-1084  [000]     3.320664: block_rq_issue: 8,0 R 0 () 32234768 + 64 [busybox]
+           <...>-1086  [000]     3.325130: block_rq_insert: 8,0 R 0 () 32234832 + 16 [busybox]
+           <...>-1086  [000]     3.325148: block_rq_issue: 8,0 R 0 () 32234832 + 16 [busybox]
+           <...>-1088  [000]     3.336527: block_rq_insert: 8,0 R 0 () 20755936 + 32 [busybox]
+           <...>-1088  [000]     3.336544: block_rq_issue: 8,0 R 0 () 20755936 + 32 [busybox]
+           <...>-1091  [000]     3.358211: block_rq_insert: 8,0 R 0 () 30597648 + 16 [busybox]
+           <...>-1091  [000]     3.358233: block_rq_issue: 8,0 R 0 () 30597648 + 16 [busybox]
+           <...>-1093  [000]     3.364085: block_rq_insert: 8,0 R 0 () 21064768 + 16 [busybox]
+          <idle>-0     [000]     3.372431: block_rq_issue: 8,0 R 0 () 21064768 + 16 [swapper]
+           <...>-1095  [000]     3.379592: block_rq_insert: 8,0 R 0 () 31186768 + 16 [busybox]
+           <...>-1097  [000]     3.386037: block_rq_insert: 8,0 R 0 () 672560 + 16 [busybox]
+           <...>-1099  [000]     3.388801: block_rq_insert: 8,0 R 0 () 30629584 + 16 [busybox]
+          <idle>-0     [000]     3.392534: block_rq_issue: 8,0 R 0 () 672560 + 16 [swapper]
+           <...>-1101  [000]     3.403909: block_rq_insert: 8,0 R 0 () 22190896 + 16 [busybox]
+           <...>-1103  [000]     3.408746: block_rq_insert: 8,0 R 0 () 19273664 + 64 [busybox]
+          <idle>-0     [000]     3.412232: block_rq_issue: 8,0 R 0 () 19273664 + 64 [swapper]
+           <...>-1105  [000]     3.416174: block_rq_insert: 8,0 R 0 () 31223488 + 16 [busybox]
+           <...>-1107  [000]     3.424481: block_rq_insert: 8,0 R 0 () 31012080 + 16 [busybox]
+          <idle>-0     [000]     3.431960: block_rq_issue: 8,0 R 0 () 22190896 + 16 [swapper]
+           <...>-1109  [000]     3.434884: block_rq_insert: 8,0 R 0 () 22190944 + 16 [busybox]
+          <idle>-0     [000]     3.455321: block_rq_issue: 8,0 R 0 () 22190944 + 16 [swapper]
+          <idle>-0     [000]     3.473369: block_rq_issue: 8,0 R 0 () 30629584 + 16 [swapper]
+          <idle>-0     [000]     3.494217: block_rq_issue: 8,0 R 0 () 31012080 + 16 [swapper]
+          <idle>-0     [000]     3.513708: block_rq_issue: 8,0 R 0 () 31186768 + 16 [swapper]
+          <idle>-0     [000]     3.534394: block_rq_issue: 8,0 R 0 () 31223488 + 16 [swapper]
+           <...>-1111  [000]     3.589054: block_rq_insert: 8,0 R 0 () 518944 + 16 [busybox]
+           <...>-1111  [000]     3.589092: block_rq_issue: 8,0 R 0 () 518944 + 16 [busybox]
+           <...>-1113  [000]     3.597988: block_rq_insert: 8,0 R 0 () 19273728 + 32 [busybox]
+           <...>-1113  [000]     3.598018: block_rq_issue: 8,0 R 0 () 19273728 + 32 [busybox]
+           <...>-1115  [000]     3.603403: block_rq_insert: 8,0 R 0 () 19273792 + 32 [busybox]
+           <...>-1115  [000]     3.603417: block_rq_issue: 8,0 R 0 () 19273792 + 32 [busybox]
+           <...>-1117  [000]     3.614191: block_rq_insert: 8,0 R 0 () 31011600 + 16 [busybox]
+           <...>-1117  [000]     3.614210: block_rq_issue: 8,0 R 0 () 31011600 + 16 [busybox]
+           <...>-1119  [000]     3.639767: block_rq_insert: 8,0 R 0 () 476528 + 32 [busybox]
+           <...>-1119  [000]     3.639789: block_rq_issue: 8,0 R 0 () 476528 + 32 [busybox]
+           <...>-1121  [000]     3.658932: block_rq_insert: 8,0 R 0 () 33640864 + 16 [busybox]
+           <...>-1121  [000]     3.658952: block_rq_issue: 8,0 R 0 () 33640864 + 16 [busybox]
+           <...>-1123  [000]     3.663124: block_rq_insert: 8,0 R 0 () 21390336 + 48 [busybox]
+          <idle>-0     [000]     3.672407: block_rq_issue: 8,0 R 0 () 21390336 + 48 [swapper]
+           <...>-1125  [000]     3.686238: block_rq_insert: 8,0 R 0 () 476560 + 64 [busybox]
+           <...>-1127  [000]     3.691727: block_rq_insert: 8,0 R 0 () 22967328 + 32 [busybox]
+          <idle>-0     [000]     3.692420: block_rq_issue: 8,0 R 0 () 476560 + 64 [swapper]
+           <...>-1129  [000]     3.704258: block_rq_insert: 8,0 R 0 () 30670336 + 16 [busybox]
+           <...>-1131  [000]     3.712358: block_rq_issue: 8,0 R 0 () 22967328 + 32 [init]
+           <...>-1131  [000]     3.714441: block_rq_insert: 8,0 R 0 () 22967360 + 64 [busybox]
+           <...>-1133  [000]     3.721313: block_rq_insert: 8,0 R 0 () 476624 + 32 [busybox]
+           <...>-1135  [000]     3.725072: block_rq_insert: 8,0 R 0 () 22274720 + 32 [busybox]
+          <idle>-0     [000]     3.732419: block_rq_issue: 8,0 R 0 () 22967360 + 64 [swapper]
+           <...>-1137  [000]     3.738992: block_rq_insert: 8,0 R 0 () 23511488 + 16 [busybox]
+           <...>-1139  [000]     3.749455: block_rq_insert: 8,0 R 0 () 34567264 + 64 [busybox]
+          <idle>-0     [000]     3.752425: block_rq_issue: 8,0 R 0 () 23511488 + 16 [swapper]
+          <idle>-0     [000]     3.774419: block_rq_issue: 8,0 R 0 () 30670336 + 16 [swapper]
+          <idle>-0     [000]     3.792459: block_rq_issue: 8,0 R 0 () 34567264 + 128 [swapper]
+          <idle>-0     [000]     3.813890: block_rq_issue: 8,0 R 0 () 22274720 + 32 [swapper]
+          <idle>-0     [000]     3.834694: block_rq_issue: 8,0 R 0 () 476624 + 32 [swapper]
+           <...>-1143  [000]     3.886425: block_rq_insert: 8,0 R 0 () 21390384 + 16 [busybox]
+           <...>-1143  [000]     3.886448: block_rq_issue: 8,0 R 0 () 21390384 + 16 [busybox]
+           <...>-1145  [000]     3.895441: block_rq_insert: 8,0 R 0 () 23511520 + 16 [busybox]
+           <...>-1145  [000]     3.895476: block_rq_issue: 8,0 R 0 () 23511520 + 16 [busybox]
+           <...>-1147  [000]     3.906373: block_rq_insert: 8,0 R 0 () 21390400 + 64 [busybox]
+           <...>-1147  [000]     3.906398: block_rq_issue: 8,0 R 0 () 21390400 + 64 [busybox]
+           <...>-1149  [000]     3.910359: block_rq_insert: 8,0 R 0 () 22191168 + 16 [busybox]
+          <idle>-0     [000]     3.911633: block_rq_issue: 8,0 R 0 () 22191168 + 16 [swapper]
+           <...>-1151  [000]     3.916267: block_rq_insert: 8,0 R 0 () 22967424 + 32 [busybox]
+           <...>-1154  [000]     3.932476: block_rq_issue: 8,0 R 0 () 22967424 + 32 [init]
+           <...>-1153  [000]     3.936246: block_rq_insert: 8,0 R 0 () 22945664 + 64 [busybox]
+           <...>-1157  [000]     3.942973: block_rq_insert: 8,0 R 0 () 22945792 + 16 [busybox]
+           <...>-1159  [000]     3.946539: block_rq_insert: 8,0 R 0 () 22191200 + 16 [busybox]
+           <...>-1161  [000]     3.951103: block_rq_insert: 8,0 R 0 () 30546512 + 16 [busybox]
+          <idle>-0     [000]     3.952255: block_rq_issue: 8,0 R 0 () 30546512 + 16 [swapper]
+           <...>-1163  [000]     3.962641: block_rq_insert: 8,0 R 0 () 33640896 + 16 [busybox]
+           <...>-1165  [000]     3.966200: block_rq_insert: 8,0 R 0 () 22274752 + 16 [busybox]
+          <idle>-0     [000]     3.972251: block_rq_issue: 8,0 R 0 () 33640896 + 16 [swapper]
+           <...>-1167  [000]     3.985256: block_rq_insert: 8,0 R 0 () 32062256 + 16 [busybox]
+          <idle>-0     [000]     3.992319: block_rq_issue: 8,0 R 0 () 32062256 + 16 [swapper]
+           <...>-1171  [000]     4.011798: block_rq_insert: 8,0 R 0 () 32062432 + 16 [busybox]
+          <idle>-0     [000]     4.012112: block_rq_issue: 8,0 R 0 () 22945792 + 32 [swapper]
+           <...>-1173  [000]     4.032668: block_rq_issue: 8,0 R 0 () 22945664 + 96 [busybox]
+           <...>-1173  [000]     4.033326: block_rq_insert: 8,0 R 0 () 33640928 + 16 [busybox]
+          <idle>-0     [000]     4.051974: block_rq_issue: 8,0 R 0 () 22274752 + 16 [swapper]
+          <idle>-0     [000]     4.074096: block_rq_issue: 8,0 R 0 () 22191200 + 16 [swapper]
+          <idle>-0     [000]     4.093553: block_rq_issue: 8,0 R 0 () 32062432 + 16 [swapper]
+          <idle>-0     [000]     4.114532: block_rq_issue: 8,0 R 0 () 33640928 + 16 [swapper]
+           <...>-1175  [000]     4.171499: block_rq_insert: 8,0 R 0 () 22274768 + 48 [busybox]
+           <...>-1175  [000]     4.171534: block_rq_issue: 8,0 R 0 () 22274768 + 48 [busybox]
+           <...>-1177  [000]     4.177882: block_rq_insert: 8,0 R 0 () 22274912 + 32 [busybox]
+           <...>-1177  [000]     4.177916: block_rq_issue: 8,0 R 0 () 22274912 + 32 [busybox]
+           <...>-1179  [000]     4.195047: block_rq_insert: 8,0 R 0 () 31330544 + 16 [busybox]
+           <...>-1179  [000]     4.195072: block_rq_issue: 8,0 R 0 () 31330544 + 16 [busybox]
+           <...>-1181  [000]     4.240412: block_rq_insert: 8,0 R 0 () 23511744 + 32 [busybox]
+           <...>-1181  [000]     4.240440: block_rq_issue: 8,0 R 0 () 23511744 + 32 [busybox]
+           <...>-1183  [000]     4.246225: block_rq_insert: 8,0 R 0 () 23511792 + 16 [busybox]
+           <...>-1183  [000]     4.246246: block_rq_issue: 8,0 R 0 () 23511792 + 16 [busybox]
+           <...>-1185  [000]     4.264870: block_rq_insert: 8,0 R 0 () 19803744 + 64 [busybox]
+           <...>-1185  [000]     4.264896: block_rq_issue: 8,0 R 0 () 19803744 + 64 [busybox]
+           <...>-1187  [000]     4.270501: block_rq_insert: 8,0 R 0 () 23647680 + 16 [busybox]
+           <...>-1187  [000]     4.270518: block_rq_issue: 8,0 R 0 () 23647680 + 16 [busybox]
+           <...>-1189  [000]     4.298653: block_rq_insert: 8,0 R 0 () 19733248 + 64 [busybox]
+           <...>-1189  [000]     4.298673: block_rq_issue: 8,0 R 0 () 19733248 + 64 [busybox]
+           <...>-1191  [000]     4.302442: block_rq_insert: 8,0 R 0 () 19733312 + 16 [busybox]
+           <...>-1191  [000]     4.302455: block_rq_issue: 8,0 R 0 () 19733312 + 16 [busybox]
+           <...>-1193  [000]     4.306500: block_rq_insert: 8,0 R 0 () 33925632 + 64 [busybox]
+          <idle>-0     [000]     4.312305: block_rq_issue: 8,0 R 0 () 33925632 + 96 [swapper]
+           <...>-1197  [000]     4.336927: block_rq_insert: 8,0 R 0 () 19803808 + 64 [busybox]
+           <...>-1197  [000]     4.336951: block_rq_issue: 8,0 R 0 () 19803808 + 64 [busybox]
+           <...>-1199  [000]     4.346884: block_rq_insert: 8,0 R 0 () 22191392 + 16 [busybox]
+           <...>-1201  [000]     4.349238: block_rq_insert: 8,0 R 0 () 23647760 + 16 [busybox]
+          <idle>-0     [000]     4.352135: block_rq_issue: 8,0 R 0 () 22191392 + 16 [swapper]
+          <idle>-0     [000]     4.374056: block_rq_issue: 8,0 R 0 () 23647760 + 16 [swapper]
+           <...>-1203  [000]     4.379090: block_rq_insert: 8,0 R 0 () 23647920 + 16 [busybox]
+           <...>-1205  [000]     4.385803: block_rq_insert: 8,0 R 0 () 32386496 + 16 [busybox]
+          <idle>-0     [000]     4.392736: block_rq_issue: 8,0 R 0 () 23647920 + 16 [swapper]
+          <idle>-0     [000]     4.414558: block_rq_issue: 8,0 R 0 () 32386496 + 16 [swapper]
+           <...>-1207  [000]     4.542290: block_rq_insert: 8,0 R 0 () 19733328 + 16 [busybox]
+           <...>-1207  [000]     4.542325: block_rq_issue: 8,0 R 0 () 19733328 + 16 [busybox]
+           <...>-1209  [000]     4.549672: block_rq_insert: 8,0 R 0 () 19733472 + 32 [busybox]
+           <...>-1209  [000]     4.549697: block_rq_issue: 8,0 R 0 () 19733472 + 32 [busybox]
+           <...>-1211  [000]     4.597748: block_rq_insert: 8,0 R 0 () 32063328 + 16 [busybox]
+           <...>-1211  [000]     4.597783: block_rq_issue: 8,0 R 0 () 32063328 + 16 [busybox]
+           <...>-1213  [000]     4.604590: block_rq_insert: 8,0 R 0 () 20807264 + 64 [busybox]
+           <...>-1213  [000]     4.604619: block_rq_issue: 8,0 R 0 () 20807264 + 64 [busybox]
+           <...>-1215  [000]     4.609757: block_rq_insert: 8,0 R 0 () 20807328 + 32 [busybox]
+           <...>-1215  [000]     4.609775: block_rq_issue: 8,0 R 0 () 20807328 + 32 [busybox]
+           <...>-1217  [000]     4.614735: block_rq_insert: 8,0 R 0 () 20807392 + 16 [busybox]
+           <...>-1217  [000]     4.614758: block_rq_issue: 8,0 R 0 () 20807392 + 16 [busybox]
+           <...>-1219  [000]     4.625332: block_rq_insert: 8,0 R 0 () 31869792 + 48 [busybox]
+           <...>-1219  [000]     4.625345: block_rq_issue: 8,0 R 0 () 31869792 + 48 [busybox]
+           <...>-1221  [000]     4.652271: block_rq_insert: 8,0 R 0 () 20756064 + 64 [busybox]
+           <...>-1221  [000]     4.652294: block_rq_issue: 8,0 R 0 () 20756064 + 64 [busybox]
+           <...>-1223  [000]     4.657080: block_rq_insert: 8,0 R 0 () 20756128 + 32 [busybox]
+           <...>-1223  [000]     4.657095: block_rq_issue: 8,0 R 0 () 20756128 + 32 [busybox]
+           <...>-1225  [000]     4.689366: block_rq_insert: 8,0 R 0 () 30760512 + 16 [busybox]
+           <...>-1225  [000]     4.689389: block_rq_issue: 8,0 R 0 () 30760512 + 16 [busybox]
+           <...>-1227  [000]     4.705886: block_rq_insert: 8,0 R 0 () 671344 + 16 [busybox]
+           <...>-1227  [000]     4.705910: block_rq_issue: 8,0 R 0 () 671344 + 16 [busybox]
+           <...>-1229  [000]     4.713056: block_rq_insert: 8,0 R 0 () 22708448 + 16 [busybox]
+           <...>-1229  [000]     4.713074: block_rq_issue: 8,0 R 0 () 22708448 + 16 [busybox]
+           <...>-1231  [000]     4.719621: block_rq_insert: 8,0 R 0 () 30783104 + 16 [busybox]
+           <...>-1231  [000]     4.719635: block_rq_issue: 8,0 R 0 () 30783104 + 16 [busybox]
+           <...>-1233  [000]     4.730250: block_rq_insert: 8,0 R 0 () 476656 + 32 [busybox]
+           <...>-1233  [000]     4.730272: block_rq_issue: 8,0 R 0 () 476656 + 32 [busybox]
+           <...>-1235  [000]     4.737992: block_rq_insert: 8,0 R 0 () 23512000 + 16 [busybox]
+           <...>-1235  [000]     4.738011: block_rq_issue: 8,0 R 0 () 23512000 + 16 [busybox]
+           <...>-1237  [000]     4.757772: block_rq_insert: 8,0 R 0 () 23512080 + 16 [busybox]
+           <...>-1237  [000]     4.757789: block_rq_issue: 8,0 R 0 () 23512080 + 16 [busybox]
+           <...>-1239  [000]     4.782947: block_rq_insert: 8,0 R 0 () 476688 + 64 [busybox]
+           <...>-1239  [000]     4.782967: block_rq_issue: 8,0 R 0 () 476688 + 64 [busybox]
+           <...>-1241  [000]     4.803239: block_rq_insert: 8,0 R 0 () 30987792 + 16 [busybox]
+           <...>-1241  [000]     4.803258: block_rq_issue: 8,0 R 0 () 30987792 + 16 [busybox]
+         busybox-1243  [000]     4.807161: block_rq_insert: 8,0 R 0 () 20756192 + 16 [busybox]
+         busybox-1243  [000]     4.807174: block_rq_issue: 8,0 R 0 () 20756192 + 16 [busybox]
+         busybox-1245  [000]     4.810581: block_rq_insert: 8,0 R 0 () 31207216 + 16 [busybox]
+            init-1     [000]     4.811517: block_rq_issue: 8,0 R 0 () 31207216 + 16 [init]
+         busybox-1247  [000]     4.814642: block_rq_insert: 8,0 R 0 () 22967616 + 16 [busybox]
+         busybox-1249  [000]     4.821431: block_rq_insert: 8,0 R 0 () 30708288 + 16 [busybox]
+         busybox-1251  [000]     4.824666: block_rq_insert: 8,0 R 0 () 476752 + 32 [busybox]
+          <idle>-0     [000]     4.832542: block_rq_issue: 8,0 R 0 () 30708288 + 16 [swapper]
+         busybox-1253  [000]     4.837936: block_rq_insert: 8,0 R 0 () 22945936 + 16 [busybox]
+         busybox-1255  [000]     4.844329: block_rq_insert: 8,0 R 0 () 32063504 + 16 [busybox]
+         busybox-1257  [000]     4.848014: block_rq_insert: 8,0 R 0 () 21390592 + 32 [busybox]
+         busybox-1260  [000]     4.852606: block_rq_issue: 8,0 R 0 () 22967616 + 16 [busybox]
+         busybox-1259  [000]     4.855355: block_rq_insert: 8,0 R 0 () 20756208 + 16 [busybox]
+         busybox-1261  [000]     4.861223: block_rq_insert: 8,0 R 0 () 22967632 + 48 [busybox]
+         busybox-1263  [000]     4.864424: block_rq_insert: 8,0 R 0 () 22967808 + 32 [busybox]
+         busybox-1265  [000]     4.867404: block_rq_insert: 8,0 R 0 () 22708464 + 16 [busybox]
+          <idle>-0     [000]     4.872583: block_rq_issue: 8,0 R 0 () 22967632 + 48 [swapper]
+         busybox-1267  [000]     4.876209: block_rq_insert: 8,0 R 0 () 30987776 + 16 [busybox]
+          <idle>-0     [000]     4.893591: block_rq_issue: 8,0 R 0 () 22945936 + 80 [swapper]
+          <idle>-0     [000]     4.914403: block_rq_issue: 8,0 R 0 () 22708464 + 16 [swapper]
+          <idle>-0     [000]     4.933796: block_rq_issue: 8,0 R 0 () 21390592 + 32 [swapper]
+          <idle>-0     [000]     4.954496: block_rq_issue: 8,0 R 0 () 20756208 + 16 [swapper]
+          <idle>-0     [000]     4.974107: block_rq_issue: 8,0 R 0 () 476752 + 32 [swapper]
+          <idle>-0     [000]     4.993611: block_rq_issue: 8,0 R 0 () 22967808 + 32 [swapper]
+          <idle>-0     [000]     5.014435: block_rq_issue: 8,0 R 0 () 30987776 + 16 [swapper]
+          <idle>-0     [000]     5.033994: block_rq_issue: 8,0 R 0 () 32063504 + 16 [swapper]
+         busybox-1271  [000]     5.088509: block_rq_insert: 8,0 R 0 () 22946048 + 32 [busybox]
+         busybox-1271  [000]     5.088531: block_rq_issue: 8,0 R 0 () 22946048 + 32 [busybox]
+         busybox-1273  [000]     5.096844: block_rq_insert: 8,0 R 0 () 671872 + 16 [busybox]
+         busybox-1273  [000]     5.096864: block_rq_issue: 8,0 R 0 () 671872 + 16 [busybox]
+         busybox-1275  [000]     5.107520: block_rq_insert: 8,0 R 0 () 30708304 + 16 [busybox]
+         busybox-1275  [000]     5.107537: block_rq_issue: 8,0 R 0 () 30708304 + 16 [busybox]
+         busybox-1277  [000]     5.114273: block_rq_insert: 8,0 R 0 () 21390624 + 64 [busybox]
+         busybox-1277  [000]     5.114290: block_rq_issue: 8,0 R 0 () 21390624 + 64 [busybox]
+         busybox-1279  [000]     5.123938: block_rq_insert: 8,0 R 0 () 30820896 + 16 [busybox]
+         busybox-1281  [000]     5.130652: block_rq_insert: 8,0 R 0 () 32234864 + 16 [busybox]
+          <idle>-0     [000]     5.132049: block_rq_issue: 8,0 R 0 () 30820896 + 16 [swapper]
+          <idle>-0     [000]     5.151990: block_rq_issue: 8,0 R 0 () 32234864 + 16 [swapper]
+         busybox-1283  [000]     5.157665: block_rq_insert: 8,0 R 0 () 21390688 + 32 [busybox]
+         busybox-1285  [000]     5.165489: block_rq_insert: 8,0 R 0 () 20807408 + 16 [busybox]
+          <idle>-0     [000]     5.172342: block_rq_issue: 8,0 R 0 () 21390688 + 32 [swapper]
+         busybox-1287  [000]     5.177242: block_rq_insert: 8,0 R 0 () 22192176 + 16 [busybox]
+         busybox-1289  [000]     5.181201: block_rq_insert: 8,0 R 0 () 31077184 + 16 [busybox]
+         busybox-1291  [000]     5.188367: block_rq_insert: 8,0 R 0 () 32859360 + 48 [busybox]
+          <idle>-0     [000]     5.192511: block_rq_issue: 8,0 R 0 () 20807408 + 16 [swapper]
+         busybox-1293  [000]     5.203261: block_rq_insert: 8,0 R 0 () 22192256 + 16 [busybox]
+         busybox-1295  [000]     5.206800: block_rq_insert: 8,0 R 0 () 30990928 + 16 [busybox]
+          <idle>-0     [000]     5.212479: block_rq_issue: 8,0 R 0 () 22192176 + 16 [swapper]
+         busybox-1301  [000]     5.232292: block_rq_issue: 8,0 R 0 () 22192256 + 32 [init]
+         busybox-1301  [000]     5.233932: block_rq_insert: 8,0 R 0 () 32063808 + 16 [busybox]
+          <idle>-0     [000]     5.253902: block_rq_issue: 8,0 R 0 () 30990928 + 16 [swapper]
+          <idle>-0     [000]     5.272499: block_rq_issue: 8,0 R 0 () 31077184 + 16 [swapper]
+          <idle>-0     [000]     5.293624: block_rq_issue: 8,0 R 0 () 32063808 + 16 [swapper]
+          <idle>-0     [000]     5.312709: block_rq_issue: 8,0 R 0 () 32859360 + 112 [swapper]
+         busybox-1303  [000]     5.370786: block_rq_insert: 8,0 R 0 () 519584 + 16 [busybox]
+         busybox-1303  [000]     5.370825: block_rq_issue: 8,0 R 0 () 519584 + 16 [busybox]
+         busybox-1305  [000]     5.375993: block_rq_insert: 8,0 R 0 () 21998336 + 16 [busybox]
+         busybox-1305  [000]     5.376010: block_rq_issue: 8,0 R 0 () 21998336 + 16 [busybox]
+         busybox-1307  [000]     5.386000: block_rq_insert: 8,0 R 0 () 31239680 + 16 [busybox]
+         busybox-1307  [000]     5.386031: block_rq_issue: 8,0 R 0 () 31239680 + 16 [busybox]
+         busybox-1309  [000]     5.398158: block_rq_insert: 8,0 R 0 () 32859472 + 16 [busybox]
+         busybox-1309  [000]     5.398175: block_rq_issue: 8,0 R 0 () 32859472 + 16 [busybox]
+         busybox-1311  [000]     5.413137: block_rq_insert: 8,0 R 0 () 30435168 + 16 [busybox]
+         busybox-1311  [000]     5.413157: block_rq_issue: 8,0 R 0 () 30435168 + 16 [busybox]
+         busybox-1313  [000]     5.423115: block_rq_insert: 8,0 R 0 () 519600 + 32 [busybox]
+         busybox-1315  [000]     5.426701: block_rq_insert: 8,0 R 0 () 519648 + 16 [busybox]
+          <idle>-0     [000]     5.432212: block_rq_issue: 8,0 R 0 () 519648 + 16 [swapper]
+         busybox-1317  [000]     5.450208: block_rq_insert: 8,0 R 0 () 30964640 + 16 [busybox]
+         busybox-1320  [000]     5.452280: block_rq_issue: 8,0 R 0 () 519600 + 32 [busybox]
+         busybox-1319  [000]     5.455799: block_rq_insert: 8,0 R 0 () 672496 + 16 [busybox]
+          <idle>-0     [000]     5.474208: block_rq_issue: 8,0 R 0 () 672496 + 16 [swapper]
+         busybox-1321  [000]     5.479450: block_rq_insert: 8,0 R 0 () 30425728 + 16 [busybox]
+          <idle>-0     [000]     5.493687: block_rq_issue: 8,0 R 0 () 30425728 + 16 [swapper]
+         busybox-1323  [000]     5.498482: block_rq_insert: 8,0 R 0 () 31471440 + 16 [busybox]
+            init-1     [000]     5.512052: block_rq_issue: 8,0 R 0 () 30964640 + 16 [init]
+         busybox-1325  [000]     5.516110: block_rq_insert: 8,0 R 0 () 32064160 + 16 [busybox]
+         busybox-1328  [000]     5.519930: block_rq_insert: 8,0 R 0 () 58224 + 64 [busybox]
+         busybox-1332  [000]     5.532743: block_rq_issue: 8,0 R 0 () 31471440 + 16 [busybox]
+         busybox-1332  [000]     5.534916: block_rq_insert: 8,0 R 0 () 30410128 + 16 [busybox]
+         busybox-1334  [000]     5.536351: block_rq_insert: 8,0 R 0 () 31471424 + 16 [busybox]
+          <idle>-0     [000]     5.552474: block_rq_issue: 8,0 R 0 () 32064160 + 16 [swapper]
+          <idle>-0     [000]     5.574433: block_rq_issue: 8,0 R 0 () 31471424 + 16 [swapper]
+          <idle>-0     [000]     5.593632: block_rq_issue: 8,0 R 0 () 30410128 + 16 [swapper]
+          <idle>-0     [000]     5.614434: block_rq_issue: 8,0 R 0 () 58224 + 96 [swapper]
+         busybox-1336  [000]     5.678311: block_rq_insert: 8,0 R 0 () 32064176 + 64 [busybox]
+         busybox-1336  [000]     5.678333: block_rq_issue: 8,0 R 0 () 32064176 + 64 [busybox]
+         busybox-1338  [000]     5.684136: block_rq_insert: 8,0 R 0 () 32064240 + 16 [busybox]
+         busybox-1338  [000]     5.684166: block_rq_issue: 8,0 R 0 () 32064240 + 16 [busybox]
+         busybox-1340  [000]     5.698207: block_rq_insert: 8,0 R 0 () 30425712 + 16 [busybox]
+         busybox-1340  [000]     5.698231: block_rq_issue: 8,0 R 0 () 30425712 + 16 [busybox]
+         busybox-1342  [000]     5.718368: block_rq_insert: 8,0 R 0 () 21094208 + 16 [busybox]
+         busybox-1342  [000]     5.718387: block_rq_issue: 8,0 R 0 () 21094208 + 16 [busybox]
+         busybox-1344  [000]     5.745774: block_rq_insert: 8,0 R 0 () 23512336 + 16 [busybox]
+         busybox-1344  [000]     5.745808: block_rq_issue: 8,0 R 0 () 23512336 + 16 [busybox]
+         busybox-1346  [000]     5.763360: block_rq_insert: 8,0 R 0 () 30609856 + 16 [busybox]
+         busybox-1346  [000]     5.763390: block_rq_issue: 8,0 R 0 () 30609856 + 16 [busybox]
+         busybox-1348  [000]     5.778200: block_rq_insert: 8,0 R 0 () 23512464 + 16 [busybox]
+         busybox-1348  [000]     5.778223: block_rq_issue: 8,0 R 0 () 23512464 + 16 [busybox]
+         busybox-1350  [000]     5.782184: block_rq_insert: 8,0 R 0 () 21907344 + 16 [busybox]
+         busybox-1350  [000]     5.782199: block_rq_issue: 8,0 R 0 () 21907344 + 16 [busybox]
+         busybox-1352  [000]     5.788672: block_rq_insert: 8,0 R 0 () 21094224 + 16 [busybox]
+          <idle>-0     [000]     5.791798: block_rq_issue: 8,0 R 0 () 21094224 + 16 [swapper]
+         busybox-1354  [000]     5.797190: block_rq_insert: 8,0 R 0 () 33532704 + 16 [busybox]
+         busybox-1356  [000]     5.806104: block_rq_insert: 8,0 R 0 () 673936 + 16 [busybox]
+          <idle>-0     [000]     5.811959: block_rq_issue: 8,0 R 0 () 673936 + 16 [swapper]
+          <idle>-0     [000]     5.835068: block_rq_issue: 8,0 R 0 () 33532704 + 16 [swapper]
+         busybox-1358  [000]     5.840819: block_rq_insert: 8,0 R 0 () 33532720 + 64 [busybox]
+         busybox-1362  [000]     5.848590: block_rq_insert: 8,0 R 0 () 22946208 + 16 [busybox]
+         busybox-1364  [000]     5.852707: block_rq_issue: 8,0 R 0 () 33532720 + 112 [busybox]
+         busybox-1364  [000]     5.855207: block_rq_insert: 8,0 R 0 () 22967968 + 64 [busybox]
+          <idle>-0     [000]     5.874447: block_rq_issue: 8,0 R 0 () 22967968 + 96 [swapper]
+          <idle>-0     [000]     5.893526: block_rq_issue: 8,0 R 0 () 22946208 + 16 [swapper]
+RTR_BLOCK_TRACE_END=1
+RTR_PASS=real_trace_replay
+RTR_GUEST_EXIT_CODE=0
+[    6.421514] md: stopping all md devices.
+[    7.422636] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[    7.423261] sd 0:0:0:0: [sda] Stopping disk
+[    7.423892] ACPI: Preparing to enter system sleep state S5
+[    7.424049] Disabling non-boot CPUs ...
+[    7.424385] Power down.

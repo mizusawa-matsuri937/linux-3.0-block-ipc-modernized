@@ -1,0 +1,4 @@
+raw_logs/*.raw.log -text -diff
+screenshots/02_results_evidence_excerpt.txt -text -diff
+artifacts/*.gz binary
+screenshots/*.png binary
